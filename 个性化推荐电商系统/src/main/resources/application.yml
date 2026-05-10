@@ -1,0 +1,39 @@
+server:
+  port: ${SERVER_PORT:8001}
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: recommend-shop-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${SPRING_DATASOURCE_URL:${DATABASE_URL:jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:recommend_shop}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}}
+    username: ${SPRING_DATASOURCE_USERNAME:${DB_USER:root}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${DB_PASSWORD:}}
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: always
+    serialization:
+      write-dates-as-timestamps: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  devtools:
+    restart:
+      enabled: true
+      additional-paths: src/main/java,src/main/resources
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+app:
+  jwt-secret-key: ${JWT_SECRET_KEY:change-me}
+  jwt-expire-days: ${JWT_EXPIRE_DAYS:365}
+  static-dir: ${STATIC_DIR:./static}
+  upload-dir: ${UPLOAD_DIR:./static/uploads}

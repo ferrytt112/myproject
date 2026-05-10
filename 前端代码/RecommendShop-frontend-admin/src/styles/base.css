@@ -1,0 +1,157 @@
+:root {
+  --admin-primary: #2563eb;
+  --admin-primary-strong: #1d4ed8;
+  --admin-primary-soft: #dbeafe;
+  --admin-bg: #eef4ff;
+  --admin-bg-gradient: radial-gradient(circle at 5% 2%, rgba(37, 99, 235, 0.14), transparent 34%),
+    radial-gradient(circle at 96% 4%, rgba(59, 130, 246, 0.1), transparent 30%),
+    #eef4ff;
+  --admin-card: #ffffff;
+  --admin-border: #d6e4ff;
+  --admin-border-strong: #c6d8ff;
+  --admin-text: #12306b;
+  --admin-text-light: #4669a8;
+  --admin-muted: #6f8fc6;
+  --admin-success: #059669;
+  --admin-warning: #d97706;
+  --admin-danger: #dc2626;
+  --admin-shadow-xs: 0 2px 6px rgba(26, 70, 151, 0.06);
+  --admin-shadow-sm: 0 8px 22px rgba(26, 70, 151, 0.09);
+  --admin-shadow: 0 14px 30px rgba(26, 70, 151, 0.13);
+  --admin-shadow-lg: 0 20px 48px rgba(26, 70, 151, 0.18);
+  --admin-radius: 16px;
+  --admin-radius-sm: 10px;
+
+  --el-color-primary: var(--admin-primary);
+  --el-color-success: var(--admin-success);
+  --el-color-warning: var(--admin-warning);
+  --el-color-danger: var(--admin-danger);
+  --el-border-radius-base: var(--admin-radius-sm);
+  --el-border-color: var(--admin-border);
+  --el-text-color-primary: var(--admin-text);
+  --el-bg-color: var(--admin-card);
+  --el-font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--el-font-family);
+  background: var(--admin-bg-gradient);
+  color: var(--admin-text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+}
+
+.el-card {
+  border-radius: var(--admin-radius);
+  border: 1px solid var(--admin-border);
+  box-shadow: var(--admin-shadow-xs);
+}
+
+.el-button {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.el-button + .el-button {
+  margin-left: 8px;
+}
+
+.el-table {
+  font-size: 13px;
+  --el-table-header-bg-color: #f4f8ff;
+  --el-table-border-color: var(--admin-border);
+  --el-table-row-hover-bg-color: #f0f6ff;
+}
+
+.el-table th {
+  color: var(--admin-text-light);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.el-tag {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.el-dialog {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--admin-shadow-lg);
+}
+
+.el-drawer {
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  border-radius: 10px;
+}
+
+.el-input__wrapper,
+.el-select__wrapper {
+  box-shadow: 0 0 0 1px var(--admin-border) inset;
+}
+
+.el-input__wrapper:hover,
+.el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--admin-border-strong) inset;
+}
+
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--admin-primary) inset !important;
+}
+
+.el-pagination {
+  margin-top: 12px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9d9f7;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
